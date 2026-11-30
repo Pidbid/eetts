@@ -25,7 +25,7 @@ from fastapi.security import (
 )
 from pydantic import BaseModel, ConfigDict, Field
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 LOGGER = logging.getLogger("eetts")
 
 
@@ -197,6 +197,7 @@ async def _synthesize(request: Request, payload: TTSRequest, output_path: Path) 
                 rate=_prosody(payload.rate, "%"),
                 volume=_prosody(payload.volume, "%"),
                 pitch=_prosody(payload.pitch, "Hz"),
+                max_retries=0,  # TTS_RETRIES controls retries for the whole file.
             )
             async with request.app.state.tts_semaphore:
                 async with asyncio.timeout(request.app.state.tts_timeout_seconds):

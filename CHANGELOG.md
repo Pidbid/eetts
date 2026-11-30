@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 - 2026-11-30
+
+- Upgrade edge-tts to 7.4.1. An upstream WebSocket that closes before synthesis finishes now fails the attempt instead of returning a truncated MP3.
+- Keep `TTS_RETRIES` in control of whole-request retries so each retry starts with a fresh MP3 file.
+
 ## 1.1.1 - 2026-11-09
 
 - Fix speech synthesis returning HTTP 502: edge-tts 7.2.8 was rejected by the upstream WebSocket endpoint with a 403 handshake, while edge-tts 7.3.1 synthesizes normally.
