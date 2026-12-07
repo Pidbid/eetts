@@ -1,8 +1,9 @@
-httpx2==2.16.0
-httpcore2==2.16.0
+httpcore2==2.18.0
+httpx2==2.18.0
 iniconfig==2.3.1
-packaging==26.3
+packaging==26.4
 pluggy==1.7.0
+pygments==2.21.0
 pytest==9.2.0
-ruff==0.17.3
+ruff==0.17.6
 truststore==0.10.5

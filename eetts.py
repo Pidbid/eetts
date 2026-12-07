@@ -25,7 +25,7 @@ from fastapi.security import (
 )
 from pydantic import BaseModel, ConfigDict, Field
 
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 LOGGER = logging.getLogger("eetts")
 
 

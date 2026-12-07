@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.3 - 2026-12-07
+
+- Upgrade edge-tts to 7.4.2, FastAPI 0.165.2, Starlette 1.10.0, Pydantic 2.14.4, Uvicorn 0.55.0, aiohttp 3.14.5, pytest 9.2.0 and ruff 0.17.6.
+- Pin the development closure completely: add pytest's `pygments` and move `httpx2`/`httpcore2` to 2.18.0.
+- FastAPI 0.165 requires `opentelemetry-api`. eetts installs no OpenTelemetry SDK, exporter or auto-configuration, so request tracing stays a no-op and the image gains only the small API package.
+- Verified on Python 3.12: ruff passes, 10 tests pass, and a live `/tts` request returns a valid MP3.
+
 ## 1.1.2 - 2026-11-30
 
 - Upgrade edge-tts to 7.4.1. An upstream WebSocket that closes before synthesis finishes now fails the attempt instead of returning a truncated MP3.
